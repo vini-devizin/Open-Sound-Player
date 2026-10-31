@@ -8,6 +8,7 @@
 #include "miniaudio.h"
 #include "player.h"
 #include "music_lib.h"
+#include "interface.h"
 
 int main() {
   struct pollfd pfd = {
@@ -50,9 +51,7 @@ int main() {
       }
     }
   }
-  /*scanf("%d", &opt);
-  getchar();
-  start_sound(&engine, &sound, opt - 1, music, musics);*/
+
   printf("> ");
   fflush(stdout);
 
@@ -107,6 +106,10 @@ int main() {
     free(musics[i]);
   }
   free(musics);
+
+  init_interface();
+  loop();
+  uninit_interface();
 
   return 0;
 }
