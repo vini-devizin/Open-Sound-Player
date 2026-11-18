@@ -96,9 +96,9 @@ int main() {
   }
   free(musics);
 
-  init_interface();
+  init_screen();
   loop();
-  uninit_interface();
+  uninit_screen();
 
   return 0;
 }

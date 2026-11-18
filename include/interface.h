@@ -3,11 +3,11 @@
 
 typedef struct Interface Interface;
 
-typedef struct Window Window;
+void init_screen();
 
-void init_interface();
+void uninit_screen();
 
-void uninit_interface();
+Interface *create_interface();
 
 void loop();
 

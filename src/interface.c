@@ -1,6 +1,9 @@
+#include <stdlib.h>
 #include <string.h>
 #include <ncurses.h>
 #include "interface.h"
+
+typedef struct Window Window;
 
 struct Window {
   WINDOW *window;
@@ -11,11 +14,11 @@ struct Window {
 };
 
 struct Interface {
-  Window library;
-  Window playing;
+  Window *library;
+  Window *playing;
 };
 
-void init_interface() {
+void init_screen() {
   initscr();
   cbreak();
   noecho();
@@ -23,8 +26,31 @@ void init_interface() {
   curs_set(0);
 }
 
-void uninit_interface() {
+void uninit_screen() {
   endwin();
+}
+
+static Window *create_window(int height, int width, int y, int x) {
+  Window *window = malloc(sizeof(Window));
+  if (window == NULL) {
+    return NULL;
+  }
+  window->window = newwin(height, width, y, x);
+  window->height = height;
+  window->width = width;
+  window->y = y;
+  window->x = x;
+  return window;
+}
+
+Interface *create_interface() {
+  Interface *interface = malloc(sizeof(Interface));
+  if (interface == NULL) {
+    return NULL;
+  }
+  interface->library = create_window(16, 50, (LINES / 2 - 16), (COLS / 2 - 25));
+  interface->playing = create_window(4, 50, (LINES / 2), (COLS / 2 - 25));
+  return interface;
 }
 
 // Testing function
