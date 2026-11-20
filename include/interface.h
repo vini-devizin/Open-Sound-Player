@@ -9,6 +9,8 @@ void uninit_screen();
 
 Interface *create_interface();
 
+void free_interface(Interface *interface);
+
 void loop();
 
 #endif

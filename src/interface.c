@@ -53,6 +53,17 @@ Interface *create_interface() {
   return interface;
 }
 
+static void free_window(Window *window) {
+  delwin(window->window);
+  free(window);
+}
+
+void free_interface(Interface *interface) {
+  free_window(interface->library);
+  free_window(interface->playing);
+  free(interface);
+}
+
 // Testing function
 void loop() {
   WINDOW *library = newwin(16, 50, (LINES / 2 - 16), (COLS / 2 - 25));
