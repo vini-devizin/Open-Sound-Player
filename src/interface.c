@@ -83,10 +83,15 @@ static void draw_border(Window *window) {
   }
 }
 
+static void draw_commands(Window *commands) {
+    mvwprintw(commands->window, 1, 2, "[Enter] Select [Space] Pause [q] Quit");
+}
+
 void draw_interface(Interface *interface) {
   draw_border(interface->library);
   draw_border(interface->playing);
   draw_border(interface->commands);
+  draw_commands(interface->commands);
   refresh_interface(interface);
 }
 
