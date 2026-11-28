@@ -27,6 +27,7 @@ void init_screen() {
   noecho();
   keypad(stdscr, TRUE);
   curs_set(0);
+  timeout(100);
 }
 
 void uninit_screen() {
@@ -70,6 +71,16 @@ void free_interface(Interface *interface) {
   free(interface);
 }
 
+int interface_input() {
+  int key = getch();
+
+  if (key == ERR) {
+    return NO_INPUT;
+  }
+
+  return key;
+}
+
 static void refresh_interface(Interface *interface) {
   wrefresh(interface->library->window);
   wrefresh(interface->playing->window);
@@ -95,13 +106,3 @@ void draw_interface(Interface *interface) {
   refresh_interface(interface);
 }
 
-// Testing function
-void loop() {
-  Interface *interface = create_interface();
-  draw_interface(interface);
-  int key;
-  while ((key = wgetch(interface->library->window)) != 'q') {
-    continue;
-  }
-  free_interface(interface);
-}

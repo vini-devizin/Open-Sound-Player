@@ -9,10 +9,12 @@
 #include "interface.h"
 
 int main() {
+  init_screen();
   struct pollfd pfd = {
     .fd = STDIN_FILENO,
     .events = POLLIN
   };
+  Interface *interface = create_interface();
   Player *player = create_player();
   DIR *dir = opendir("Musics");
   size_t count = 0;
@@ -25,11 +27,22 @@ int main() {
   int opt;
 
   if (dir == NULL) {
-    printf("Erro ao abrir diretório\n");
     return 1;
   }
 
-  printf("Open Sound Player\n");
+  while (1) {
+    int key = interface_input();
+
+    if (key != NO_INPUT) {
+      if (key == 'q') {
+        break;
+      }
+    }
+
+    draw_interface(interface);
+  }
+
+  /*printf("Open Sound Player\n");
   printf("Escolha a música\n> ");
   while (1) {
     list_musics(musics, count);
@@ -87,7 +100,7 @@ int main() {
       printf("> ");
       fflush(stdout);
     }
-  }
+  }*/
 
   free_player(player);
   closedir(dir);
@@ -95,9 +108,7 @@ int main() {
     free(musics[i]);
   }
   free(musics);
-
-  init_screen();
-  loop();
+  free_interface(interface);
   uninit_screen();
 
   return 0;
