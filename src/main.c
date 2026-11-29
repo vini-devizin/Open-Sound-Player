@@ -10,10 +10,10 @@
 
 int main() {
   init_screen();
-  struct pollfd pfd = {
+  /*struct pollfd pfd = {
     .fd = STDIN_FILENO,
     .events = POLLIN
-  };
+  };*/
   Interface *interface = create_interface();
   Player *player = create_player();
   DIR *dir = opendir("Musics");
@@ -25,6 +25,8 @@ int main() {
   qsort(musics, count, sizeof(*musics), alpha_sort);
   char cmd[50];
   int opt;
+  int selected_music = 1;
+  int scroll_offset = 1;
 
   if (dir == NULL) {
     return 1;
@@ -39,7 +41,7 @@ int main() {
       }
     }
 
-    draw_interface(interface);
+    draw_interface(interface, selected_music, scroll_offset, musics, count);
   }
 
   /*printf("Open Sound Player\n");

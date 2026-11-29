@@ -53,7 +53,7 @@ Interface *create_interface() {
   if (interface == NULL) {
     return NULL;
   }
-  interface->library = create_window(16, 50, (LINES / 2 - 16), (COLS / 2 - 25));
+  interface->library = create_window(14, 50, (LINES / 2 - 14), (COLS / 2 - 25));
   interface->playing = create_window(4, 50, (LINES / 2), (COLS / 2 - 25));
   interface->commands = create_window(3, 50, (LINES / 2 + 4), (COLS / 2 - 25));
   return interface;
@@ -94,14 +94,27 @@ static void draw_border(Window *window) {
   }
 }
 
+static void draw_library(Window *library, int selected_music, int scroll_offset, char **musics, size_t count) {
+  mvwprintw(library->window, 1, (library->width / 2 - 7), "Library");
+  mvwhline(library->window, 2, 1, '-', 48);
+  for (int i = scroll_offset; i < scroll_offset + VISIBLE_ROWS && (size_t)i - 1 < count; i++) {
+    if (i == selected_music) {
+      mvwprintw(library->window, i - scroll_offset + 3, 1, " -> %d - %s", i, musics[i - 1]);
+    } else {
+      mvwprintw(library->window, i - scroll_offset + 3, 1, "    %d - %s", i, musics[i - 1]);
+    } 
+  }
+}
+
 static void draw_commands(Window *commands) {
     mvwprintw(commands->window, 1, 2, "[Enter] Select [Space] Pause [q] Quit");
 }
 
-void draw_interface(Interface *interface) {
+void draw_interface(Interface *interface, int selected_music, int scroll_offset, char **musics, size_t count) {
   draw_border(interface->library);
   draw_border(interface->playing);
   draw_border(interface->commands);
+  draw_library(interface->library, selected_music, scroll_offset, musics, count);
   draw_commands(interface->commands);
   refresh_interface(interface);
 }
