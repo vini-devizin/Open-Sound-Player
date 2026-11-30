@@ -1,6 +1,13 @@
 #ifndef INTERFACE_H
 #define INTERFACE_H
 #define NO_INPUT -1
+#define INPUT_ENTER 1
+#define INPUT_SPACE 2
+#define INPUT_UP 3
+#define INPUT_DOWN 4
+#define INPUT_B 5
+#define INPUT_N 6
+#define INPUT_Q 7
 #define VISIBLE_ROWS 10
 
 typedef struct Interface Interface;

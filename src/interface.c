@@ -74,11 +74,26 @@ void free_interface(Interface *interface) {
 int interface_input() {
   int key = getch();
 
-  if (key == ERR) {
+  switch (key) {
+    case ERR:
+      return NO_INPUT;
+    case KEY_ENTER: 
+      return INPUT_ENTER;
+    case ' ':
+      return INPUT_SPACE;
+    case KEY_UP:
+      return INPUT_UP;
+    case KEY_DOWN:
+      return INPUT_DOWN;
+    case 'b':
+      return INPUT_B;
+    case 'n':
+      return INPUT_N;
+    case 'q':
+      return INPUT_Q;
+
     return NO_INPUT;
   }
-
-  return key;
 }
 
 static void refresh_interface(Interface *interface) {
@@ -110,6 +125,7 @@ static void draw_commands(Window *commands) {
     mvwprintw(commands->window, 1, 2, "[Enter] Select [Space] Pause [q] Quit");
 }
 
+// WIP
 void draw_interface(Interface *interface, int selected_music, int scroll_offset, char **musics, size_t count) {
   draw_border(interface->library);
   draw_border(interface->playing);
