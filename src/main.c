@@ -64,9 +64,7 @@ int main() {
       if (strcmp(cmd, "quit") == 0) {
         break;
       } else if (strcmp(cmd, "pause") == 0) {
-        stop_sound(player);
-      } else if (strcmp(cmd, "resume") == 0) {
-        resume_sound(player);
+        pause_sound(player);
       } else if (strcmp(cmd, "loop") == 0) {
         loop_sound(player);
       } else if (strcmp(cmd, "noloop") == 0) {

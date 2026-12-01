@@ -86,12 +86,12 @@ int sound_end(Player *player) {
   return ma_sound_at_end(player->sound);
 }
 
-void stop_sound(Player *player) {
-  ma_sound_stop(player->sound);
-}
-
-void resume_sound(Player *player) {
-  ma_sound_start(player->sound);
+void pause_sound(Player *player) {
+  if (ma_sound_is_playing(player->sound)) {
+    ma_sound_stop(player->sound);
+  } else {
+    ma_sound_start(player->sound);
+  }
 }
 
 void loop_sound(Player *player) {
