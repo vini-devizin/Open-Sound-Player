@@ -17,9 +17,7 @@ int handle_start_sound(Player *player, int index, size_t length, char *music, ch
 
 int sound_end(Player *player);
 
-void stop_sound(Player *player);
-
-void resume_sound(Player *player);
+void pause_sound(Player *player);
 
 void loop_sound(Player *player);
 
