@@ -10,7 +10,7 @@
 
 int main() {
   init_screen();
-  Interface *interface = create_interface();
+  Interface *interface = create_interface(); 
   Player *player = create_player();
   DIR *dir = opendir("Musics");
   size_t count = 0;
@@ -19,6 +19,7 @@ int main() {
   char music[100];
   read_musics(&musics, dir, &capacity, &count);
   qsort(musics, count, sizeof(*musics), alpha_sort);
+  int index;
   int selected_music = 1;
   int scroll_offset = 1;
 
@@ -29,31 +30,36 @@ int main() {
   while (1) {
     int key = interface_input();
 
-    if (key != NO_INPUT) {
-      switch (key) {
-        case INPUT_ENTER:
-          break;
-        case INPUT_SPACE:
-          break;
-        case INPUT_UP:
-          break;
-        case INPUT_DOWN:
-          break;
-        case INPUT_B: // TODO: Previous feature
-          break;
-        case INPUT_N:
-          break;
-        case INPUT_Q:
-          free_player(player);
-          closedir(dir);
-          for (size_t i = 0; i < count; i++) {
-            free(musics[i]);
-          }
-          free(musics);
-          free_interface(interface);
-          uninit_screen();
-          return 0;
-      }
+    switch (key) {
+      case INPUT_ENTER:
+        if (handle_start_sound(player, selected_music, count, music, musics)) {
+          index = selected_music;
+        }
+        break;
+      case INPUT_SPACE:
+        pause_sound(player);
+        break;
+      case INPUT_UP:
+        break;
+      case INPUT_DOWN:
+        break;
+      case INPUT_B: // TODO: Previous feature
+        break;
+      case INPUT_N:
+        next_sound(player, &index, count, music, musics);
+        break;
+      case INPUT_Q:
+        free_player(player);
+        closedir(dir);
+        for (size_t i = 0; i < count; i++) {
+          free(musics[i]);
+        }
+        free(musics);
+        free_interface(interface);
+        uninit_screen();
+        return 0;
+      case NO_INPUT:
+        break;
     }
 
     draw_interface(interface, selected_music, scroll_offset, musics, count);

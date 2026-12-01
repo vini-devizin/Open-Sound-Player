@@ -55,7 +55,7 @@ Interface *create_interface() {
   }
   interface->library = create_window(14, 50, (LINES / 2 - 14), (COLS / 2 - 25));
   interface->playing = create_window(4, 50, (LINES / 2), (COLS / 2 - 25));
-  interface->commands = create_window(3, 50, (LINES / 2 + 4), (COLS / 2 - 25));
+  interface->commands = create_window(4, 50, (LINES / 2 + 4), (COLS / 2 - 25));
   return interface;
 }
 
@@ -77,7 +77,7 @@ int interface_input() {
   switch (key) {
     case ERR:
       return NO_INPUT;
-    case KEY_ENTER: 
+    case '\n': 
       return INPUT_ENTER;
     case ' ':
       return INPUT_SPACE;
@@ -91,9 +91,9 @@ int interface_input() {
       return INPUT_N;
     case 'q':
       return INPUT_Q;
-
-    return NO_INPUT;
   }
+  
+  return NO_INPUT;
 }
 
 static void refresh_interface(Interface *interface) {
@@ -122,7 +122,8 @@ static void draw_library(Window *library, int selected_music, int scroll_offset,
 }
 
 static void draw_commands(Window *commands) {
-    mvwprintw(commands->window, 1, 2, "[Enter] Select [Space] Pause [q] Quit");
+  mvwprintw(commands->window, 1, 2, "[Enter] Select [Space] Pause [n] Next");
+  mvwprintw(commands->window, 2, 2, "[^/v] Navigate [q] Quit");
 }
 
 // WIP
