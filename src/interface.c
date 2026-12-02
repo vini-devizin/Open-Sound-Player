@@ -96,6 +96,38 @@ int interface_input() {
   return NO_INPUT;
 }
 
+static void move_up(int *selected_music, int *scroll_offset, size_t length) {
+  if (*selected_music - 1 > 0) {
+    *selected_music -= 1;
+    if (*selected_music < *scroll_offset) {
+      *scroll_offset -= 1;
+    }
+  } else {
+    *selected_music = length;
+    *scroll_offset = length - VISIBLE_ROWS + 1;
+  }
+}
+
+static void move_down(int *selected_music, int *scroll_offset, size_t length) {
+  if (*selected_music + 1 <= (int)length) {
+    *selected_music += 1;
+    if (*selected_music == *scroll_offset + VISIBLE_ROWS) {
+      *scroll_offset += 1;
+    }
+  } else {
+    *selected_music = 1;
+    *scroll_offset = 1;
+  }
+}
+
+void handle_move(int key, int *selected_music, int *scroll_offset, size_t length) {
+  if (key == INPUT_UP) {
+    move_up(selected_music, scroll_offset, length);
+  } else {
+    move_down(selected_music, scroll_offset, length);
+  }
+}
+
 static void refresh_interface(Interface *interface) {
   wrefresh(interface->library->window);
   wrefresh(interface->playing->window);
@@ -109,10 +141,10 @@ static void draw_border(Window *window) {
   }
 }
 
-static void draw_library(Window *library, int selected_music, int scroll_offset, char **musics, size_t count) {
+static void draw_library(Window *library, int selected_music, int scroll_offset, char **musics, size_t length) {
   mvwprintw(library->window, 1, (library->width / 2 - 7), "Library");
   mvwhline(library->window, 2, 1, '-', 48);
-  for (int i = scroll_offset; i < scroll_offset + VISIBLE_ROWS && (size_t)i - 1 < count; i++) {
+  for (int i = scroll_offset; i < scroll_offset + VISIBLE_ROWS && i - 1 < (int)length; i++) {
     if (i == selected_music) {
       mvwprintw(library->window, i - scroll_offset + 3, 1, " -> %d - %s", i, musics[i - 1]);
     } else {
@@ -127,11 +159,11 @@ static void draw_commands(Window *commands) {
 }
 
 // WIP
-void draw_interface(Interface *interface, int selected_music, int scroll_offset, char **musics, size_t count) {
+void draw_interface(Interface *interface, int selected_music, int scroll_offset, char **musics, size_t length) {
   draw_border(interface->library);
   draw_border(interface->playing);
   draw_border(interface->commands);
-  draw_library(interface->library, selected_music, scroll_offset, musics, count);
+  draw_library(interface->library, selected_music, scroll_offset, musics, length);
   draw_commands(interface->commands);
   refresh_interface(interface);
 }

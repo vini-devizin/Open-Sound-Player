@@ -22,6 +22,8 @@ void free_interface(Interface *interface);
 
 int interface_input();
 
-void draw_interface(Interface *interface, int selected_music, int scroll_offset, char **musics, size_t count);
+void draw_interface(Interface *interface, int selected_music, int scroll_offset, char **musics, size_t length);
+
+void handle_move(int key, int *selected_music, int *scroll_offset, size_t length);
 
 #endif

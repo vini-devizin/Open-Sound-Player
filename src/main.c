@@ -40,8 +40,10 @@ int main() {
         pause_sound(player);
         break;
       case INPUT_UP:
+        handle_move(key, &selected_music, &scroll_offset, count);
         break;
       case INPUT_DOWN:
+        handle_move(key, &selected_music, &scroll_offset, count);
         break;
       case INPUT_B: // TODO: Previous feature
         break;
