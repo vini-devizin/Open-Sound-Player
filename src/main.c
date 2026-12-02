@@ -63,6 +63,9 @@ int main() {
         uninit_screen();
         return 0;
       case NO_INPUT:
+        if (sound_end(player)) {
+          next_sound(player, &index, count, music, musics);
+        }
         break;
     }
 
