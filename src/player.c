@@ -47,11 +47,9 @@ void free_player(Player *player) {
 
 void start_sound(Player *player, int index, char *music, char **musics) {
   snprintf(music, 100, "Musics/%s", musics[index]);
-  printf("\n> Tocando agora: %s\n", musics[index]);
 
   ma_result result = ma_sound_init_from_file(player->engine, music, 0, NULL, NULL, player->sound);
   if (result != MA_SUCCESS) {
-    printf("Erro ao inicar som: %s\n", ma_result_description(result));
     return;
   }
   player->sound_initialized = true;
@@ -70,7 +68,6 @@ void next_sound(Player *player, int *index, size_t length, char *music, char **m
 
 int handle_start_sound(Player *player, int index, size_t length, char *music, char **musics) {
   if (index < 1 || (size_t)index > length) {
-    printf("Valor fora do alcance\n");
     return 0;
   } else {
     if (player->sound_initialized) {
