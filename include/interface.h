@@ -22,7 +22,7 @@ void free_interface(Interface *interface);
 
 int interface_input();
 
-void draw_interface(Interface *interface, int selected_music, int scroll_offset, char **musics, size_t length);
+void draw_interface(Interface *interface, int selected_music, int scroll_offset, char **musics, size_t length, int index, int index_initialized);
 
 void handle_move(int key, int *selected_music, int *scroll_offset, size_t length);
 

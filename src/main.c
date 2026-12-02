@@ -20,6 +20,7 @@ int main() {
   read_musics(&musics, dir, &capacity, &count);
   qsort(musics, count, sizeof(*musics), alpha_sort);
   int index;
+  int index_initialized = 0;
   int selected_music = 1;
   int scroll_offset = 1;
 
@@ -34,6 +35,7 @@ int main() {
       case INPUT_ENTER:
         if (handle_start_sound(player, selected_music, count, music, musics)) {
           index = selected_music;
+          index_initialized = 1;
         }
         break;
       case INPUT_SPACE:
@@ -64,7 +66,7 @@ int main() {
         break;
     }
 
-    draw_interface(interface, selected_music, scroll_offset, musics, count);
+    draw_interface(interface, selected_music, scroll_offset, musics, count, index, index_initialized);
   }
 
   /*printf("Open Sound Player\n");

@@ -142,7 +142,7 @@ static void draw_border(Window *window) {
 }
 
 static void draw_library(Window *library, int selected_music, int scroll_offset, char **musics, size_t length) {
-  mvwprintw(library->window, 1, (library->width / 2 - 7), "Library");
+  mvwprintw(library->window, 1, (library->width / 2 - 4), "Library");
   mvwhline(library->window, 2, 1, '-', 48);
   for (int i = scroll_offset; i < scroll_offset + VISIBLE_ROWS && i - 1 < (int)length; i++) {
     if (i == selected_music) {
@@ -153,17 +153,24 @@ static void draw_library(Window *library, int selected_music, int scroll_offset,
   }
 }
 
+static void draw_playing(Window *playing, char **musics, int index, int index_initialized) {
+  mvwprintw(playing->window, 1, (playing->width / 2 - 6), "Playing Now");
+  if (index_initialized) {
+    mvwprintw(playing->window, 2, (playing->width / 2 - strlen(musics[index - 1]) / 2), "%s", musics[index - 1]);
+  }
+}
+
 static void draw_commands(Window *commands) {
   mvwprintw(commands->window, 1, 2, "[Enter] Select [Space] Pause [n] Next");
   mvwprintw(commands->window, 2, 2, "[^/v] Navigate [q] Quit");
 }
 
-// WIP
-void draw_interface(Interface *interface, int selected_music, int scroll_offset, char **musics, size_t length) {
+void draw_interface(Interface *interface, int selected_music, int scroll_offset, char **musics, size_t length, int index, int index_initialized) {
   draw_border(interface->library);
   draw_border(interface->playing);
   draw_border(interface->commands);
   draw_library(interface->library, selected_music, scroll_offset, musics, length);
+  draw_playing(interface->playing, musics, index, index_initialized);
   draw_commands(interface->commands);
   refresh_interface(interface);
 }
