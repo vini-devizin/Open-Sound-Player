@@ -22,7 +22,7 @@ jobs:
 
       - name: Compile source code
         run: |
-          gcc -Wall -Wextra -Wpedantic -Iinclude -lm -lpthread -lncurses src/* -o main
+          gcc -Wall -Wextra -Wpedantic -Iinclude src/* -o main -lm -lpthread -lncurses
       
       - name: Upload executable
         uses: actions/upload-artifact@v4
