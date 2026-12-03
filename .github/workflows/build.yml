@@ -21,7 +21,7 @@ jobs:
           sudo apt-get install -y build-essential libncurses-dev
 
       - name: Compile source code
-        runs: |
+        run: |
           gcc -Wall -Wextra -Wpedantic -Iinclude -lm -lpthread -lncurses src/* -o main
       
       - name: Upload executable
