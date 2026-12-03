@@ -1,0 +1,32 @@
+name: OSP build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+
+    steps: 
+      - name: Get source code
+        uses: actions/checkout@v4
+      
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential libncurses-dev
+
+      - name: Compile source code
+        runs: |
+          gcc -Wall -Wextra -Wpedantic -Iinclude -lm -lpthread -lncurses src/* -o main
+      
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: osp-linux-x86_64
+          path: osp
+          if-no-files-found: error
