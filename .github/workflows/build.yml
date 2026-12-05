@@ -23,11 +23,11 @@ jobs:
 
       - name: Compile source code
         run: |
-          gcc -Wall -Wextra -Wpedantic -Iinclude src/* -o osp -lm -lpthread -lncurses
+          gcc -Wall -Wextra -Wpedantic -Iinclude src/* -o osp-linux-x86_64 -lm -lpthread -lncurses
       
       - name: Upload executable
         uses: actions/upload-artifact@v4
         with:
           name: osp-linux-x86_64
-          path: osp
+          path: osp-linux-x86_64
           if-no-files-found: error
