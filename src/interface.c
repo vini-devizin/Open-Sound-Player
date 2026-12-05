@@ -164,8 +164,8 @@ static void draw_playing(Window *playing, char **musics, int index, int index_in
 }
 
 static void draw_commands(Window *commands) {
-  mvwprintw(commands->window, 1, 2, "[Enter] Select [Space] Pause [n] Next");
-  mvwprintw(commands->window, 2, 2, "[^/v] Navigate [q] Quit");
+  mvwprintw(commands->window, 1, 2, "[Enter] Select [Space] Pause [^/v] Navigate");
+  mvwprintw(commands->window, 2, 2, "[b] Previous [n] Next [q] Quit");
 }
 
 void draw_interface(Interface *interface, int selected_music, int scroll_offset, char **musics, size_t length, int index, int index_initialized) {

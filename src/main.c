@@ -47,7 +47,8 @@ int main() {
       case INPUT_DOWN:
         handle_move(key, &selected_music, &scroll_offset, count);
         break;
-      case INPUT_B: // TODO: Previous feature
+      case INPUT_B:
+        previous_sound(player, &index, count, music, musics);
         break;
       case INPUT_N:
         next_sound(player, &index, count, music, musics);

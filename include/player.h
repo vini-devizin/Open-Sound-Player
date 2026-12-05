@@ -13,6 +13,8 @@ void start_sound(Player *player, int index, char *music, char **musics);
 
 void next_sound(Player *player, int *index, size_t length, char *music, char **musics);
 
+void previous_sound(Player *player, int *index, size_t length, char *music, char **musics);
+
 int handle_start_sound(Player *player, int index, size_t length, char *music, char **musics);
 
 int sound_end(Player *player);

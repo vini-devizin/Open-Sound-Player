@@ -66,6 +66,16 @@ void next_sound(Player *player, int *index, size_t length, char *music, char **m
   start_sound(player, *index - 1, music, musics);
 }
 
+void previous_sound(Player *player, int *index, size_t length, char *music, char **musics) {
+  ma_sound_uninit(player->sound);
+  if (*index - 2 < 0) {
+    *index = (int)length;
+  } else {
+    (*index)--;
+  }
+  start_sound(player, *index - 1, music, musics);
+}
+
 int handle_start_sound(Player *player, int index, size_t length, char *music, char **musics) {
   if (index < 1 || (size_t)index > length) {
     return 0;
