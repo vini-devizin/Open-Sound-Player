@@ -27,4 +27,8 @@ void loop_sound(Player *player);
 
 void noloop_sound(Player *player);
 
+double get_sound_length(Player *player);
+
+double get_sound_current_time(Player *player);
+
 #endif
