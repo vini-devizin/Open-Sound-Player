@@ -56,24 +56,28 @@ void start_sound(Player *player, int index, char *music, char **musics) {
   ma_sound_start(player->sound);
 }
 
-void next_sound(Player *player, int *index, size_t length, char *music, char **musics) {
-  ma_sound_uninit(player->sound);
-  if ((size_t)(*index) - 1 >= length - 1) {
-    *index = 1;
-  } else {
-    (*index)++;
+void next_sound(Player *player, int *index, int index_initialized, size_t length, char *music, char **musics) {
+  if (index_initialized) {
+    ma_sound_uninit(player->sound);
+    if ((size_t)(*index) - 1 >= length - 1) {
+      *index = 1;
+    } else {
+      (*index)++;
+    }
+    start_sound(player, *index - 1, music, musics);
   }
-  start_sound(player, *index - 1, music, musics);
 }
 
-void previous_sound(Player *player, int *index, size_t length, char *music, char **musics) {
-  ma_sound_uninit(player->sound);
-  if (*index - 2 < 0) {
-    *index = (int)length;
-  } else {
-    (*index)--;
+void previous_sound(Player *player, int *index, int index_initialized, size_t length, char *music, char **musics) {
+  if (index_initialized) {
+    ma_sound_uninit(player->sound);
+    if (*index - 2 < 0) {
+      *index = (int)length;
+    } else {
+      (*index)--;
+    }
+    start_sound(player, *index - 1, music, musics);
   }
-  start_sound(player, *index - 1, music, musics);
 }
 
 int handle_start_sound(Player *player, int index, size_t length, char *music, char **musics) {
