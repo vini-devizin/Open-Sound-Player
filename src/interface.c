@@ -143,15 +143,19 @@ static void draw_border(Window *window) {
   }
 }
 
+static void clear_line(WINDOW *window, int line) {
+  mvwhline(window, line, 1, ' ', 48);
+}
+
 static void draw_library(Window *library, int selected_music, int scroll_offset, char **musics, size_t length) {
   mvwprintw(library->window, 1, (library->width / 2 - 4), "Library");
   mvwhline(library->window, 2, 1, '-', 48);
   for (int i = scroll_offset; i < scroll_offset + VISIBLE_ROWS && i - 1 < (int)length; i++) {
     if (i == selected_music) {
-      mvwhline(library->window, i - scroll_offset + 3, 1, ' ', 48);
+      clear_line(library->window, i - scroll_offset + 3);
       mvwprintw(library->window, i - scroll_offset + 3, 1, " -> %d - %s", i, musics[i - 1]);
     } else {
-      mvwhline(library->window, i - scroll_offset + 3, 1, ' ', 48);
+      clear_line(library->window, i - scroll_offset + 3);
       mvwprintw(library->window, i - scroll_offset + 3, 1, "    %d - %s", i, musics[i - 1]);
     } 
   }
@@ -166,9 +170,9 @@ static void draw_playing(Window *playing, char **musics, int index, int index_in
     mvwprintw(playing->window, 1, (playing->width / 2 + 10), "Off");
   }
   if (index_initialized) {
-    mvwhline(playing->window, 2, 1, ' ', 48);
+    clear_line(playing->window, 2);
     mvwprintw(playing->window, 2, (playing->width / 2 - 6), "%02d:%02d/%02d:%02d", time / 60, time % 60, length / 60, length % 60);
-    mvwhline(playing->window, 3, 1, ' ', 48);
+    clear_line(playing->window, 3);
     mvwprintw(playing->window, 3, (playing->width / 2 - strlen(musics[index - 1]) / 2), "%s", musics[index - 1]);
   }
 }
