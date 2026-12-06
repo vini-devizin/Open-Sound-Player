@@ -113,10 +113,6 @@ void set_loop(Player *player) {
   }
 }
 
-void loop_sound(Player *player) {
-  ma_sound_set_looping(player->sound, MA_TRUE);
-}
-
-void noloop_sound(Player *player) {
-  ma_sound_set_looping(player->sound, MA_FALSE);
+void looping(player *player) {
+  return ma_sound_is_looping(player->sound);
 }
