@@ -105,6 +105,14 @@ void pause_sound(Player *player) {
   }
 }
 
+void set_loop(Player *player) {
+  if (ma_sound_is_looping(player->sound)) {
+    ma_sound_set_looping(player->sound, MA_FALSE);
+  } else {
+    ma_sound_set_looping(player->sound, MA_TRUE);
+  }
+}
+
 void loop_sound(Player *player) {
   ma_sound_set_looping(player->sound, MA_TRUE);
 }

@@ -7,7 +7,8 @@
 #define INPUT_DOWN 4
 #define INPUT_B 5
 #define INPUT_N 6
-#define INPUT_Q 7
+#define INPUT_L 7
+#define INPUT_Q 8
 #define VISIBLE_ROWS 10
 
 typedef struct Interface Interface;

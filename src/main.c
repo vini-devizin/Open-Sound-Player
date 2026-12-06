@@ -53,6 +53,9 @@ int main() {
       case INPUT_N:
         next_sound(player, &index, index_initialized, count, music, musics);
         break;
+      case INPUT_L:
+        set_loop(player);
+        break;
       case INPUT_Q:
         free_player(player);
         closedir(dir);

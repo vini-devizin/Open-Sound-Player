@@ -89,6 +89,8 @@ int interface_input() {
       return INPUT_B;
     case 'n':
       return INPUT_N;
+    case 'l':
+      return INPUT_L;
     case 'q':
       return INPUT_Q;
   }

@@ -21,6 +21,8 @@ int sound_end(Player *player);
 
 void pause_sound(Player *player);
 
+void set_loop(Player *player);
+
 void loop_sound(Player *player);
 
 void noloop_sound(Player *player);
