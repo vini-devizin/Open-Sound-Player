@@ -113,6 +113,6 @@ void set_loop(Player *player) {
   }
 }
 
-void looping(player *player) {
+bool is_looping(Player *player) {
   return ma_sound_is_looping(player->sound);
 }
