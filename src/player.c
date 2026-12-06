@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
+#include <math.h>
 #define MINIAUDIO_IMPLEMENTATION
 #include "miniaudio.h"
 #include "player.h"
@@ -117,12 +118,12 @@ bool is_looping(Player *player) {
   return ma_sound_is_looping(player->sound);
 }
 
-double get_sound_length(Player *player) {
+int get_sound_length(Player *player) {
   float length;
   ma_sound_get_length_in_seconds(player->sound, &length);
-  return length;
+  return (int)round(length);
 }
 
-double get_sound_current_time(Player *player) {
-  return ma_engine_get_time_in_milliseconds(player->engine) / 1000.0;
+int get_sound_current_time(Player *player) {
+  return (int)round(ma_sound_get_time_in_milliseconds(player->sound) / 1000.0);
 }

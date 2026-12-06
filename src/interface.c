@@ -54,8 +54,8 @@ Interface *create_interface() {
     return NULL;
   }
   interface->library = create_window(14, 50, (LINES / 2 - 14), (COLS / 2 - 25));
-  interface->playing = create_window(4, 50, (LINES / 2), (COLS / 2 - 25));
-  interface->commands = create_window(4, 50, (LINES / 2 + 4), (COLS / 2 - 25));
+  interface->playing = create_window(5, 50, (LINES / 2), (COLS / 2 - 25));
+  interface->commands = create_window(4, 50, (LINES / 2 + 5), (COLS / 2 - 25));
   return interface;
 }
 
@@ -157,7 +157,7 @@ static void draw_library(Window *library, int selected_music, int scroll_offset,
   }
 }
 
-static void draw_playing(Window *playing, char **musics, int index, int index_initialized, bool looping) {
+static void draw_playing(Window *playing, char **musics, int index, int index_initialized, bool looping, int time, int length) {
   mvwprintw(playing->window, 1, (playing->width / 2 - 13), "Playing Now - looping: ");
   mvwhline(playing->window, 1, (playing->width / 2 + 10), ' ', 3);
   if (looping) {
@@ -167,7 +167,9 @@ static void draw_playing(Window *playing, char **musics, int index, int index_in
   }
   if (index_initialized) {
     mvwhline(playing->window, 2, 1, ' ', 48);
-    mvwprintw(playing->window, 2, (playing->width / 2 - strlen(musics[index - 1]) / 2), "%s", musics[index - 1]);
+    mvwprintw(playing->window, 2, (playing->width / 2 - 6), "%02d:%02d/%02d:%02d", time / 60, time % 60, length / 60, length % 60);
+    mvwhline(playing->window, 3, 1, ' ', 48);
+    mvwprintw(playing->window, 3, (playing->width / 2 - strlen(musics[index - 1]) / 2), "%s", musics[index - 1]);
   }
 }
 
@@ -176,12 +178,12 @@ static void draw_commands(Window *commands) {
   mvwprintw(commands->window, 2, 2, "[b] Previous [n] Next [l] Loop [q] Quit");
 }
 
-void draw_interface(Interface *interface, int selected_music, int scroll_offset, char **musics, size_t length, int index, int index_initialized, bool looping) {
+void draw_interface(Interface *interface, int selected_music, int scroll_offset, char **musics, size_t length, int index, int index_initialized, bool looping, int time, int sound_length) {
   draw_border(interface->library);
   draw_border(interface->playing);
   draw_border(interface->commands);
   draw_library(interface->library, selected_music, scroll_offset, musics, length);
-  draw_playing(interface->playing, musics, index, index_initialized, looping);
+  draw_playing(interface->playing, musics, index, index_initialized, looping, time, sound_length);
   draw_commands(interface->commands);
   refresh_interface(interface);
 }

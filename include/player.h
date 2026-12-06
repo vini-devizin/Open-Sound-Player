@@ -25,8 +25,8 @@ void set_loop(Player *player);
 
 bool is_looping(Player *player);
 
-double get_sound_length(Player *player);
+int get_sound_length(Player *player);
 
-double get_sound_current_time(Player *player);
+int get_sound_current_time(Player *player);
 
 #endif

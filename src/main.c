@@ -73,6 +73,6 @@ int main() {
         break;
     }
 
-    draw_interface(interface, selected_music, scroll_offset, musics, count, index, index_initialized, is_looping(player));
+    draw_interface(interface, selected_music, scroll_offset, musics, count, index, index_initialized, is_looping(player), get_sound_current_time(player), get_sound_length(player));
   }
 }
