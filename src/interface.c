@@ -147,6 +147,20 @@ static void clear_line(WINDOW *window, int line) {
   mvwhline(window, line, 1, ' ', 48);
 }
 
+static void draw_progress_bar(WINDOW *window, int line, int bar_width, int time, int duration) {
+  int progress = (time * 100) / duration;
+  int filled = (progress * bar_width) / 100;
+  mvwprintw(window, line, 2, "[");
+  for (int i = 0; i < bar_width; i++) {
+    if (i < filled) {
+      mvwprintw(window, line, 3 + i, "#");
+    } else {
+      mvwprintw(window, line, 3 + i, "-");
+    }
+  }
+  mvwprintw(window, line, bar_width + 2, "]");
+}
+
 static void draw_library(Window *library, int selected_music, int scroll_offset, char **musics, size_t length) {
   mvwprintw(library->window, 1, (library->width / 2 - 4), "Library");
   mvwhline(library->window, 2, 1, '-', 48);
@@ -161,7 +175,7 @@ static void draw_library(Window *library, int selected_music, int scroll_offset,
   }
 }
 
-static void draw_playing(Window *playing, char **musics, int index, int index_initialized, bool looping, int time, int length) {
+static void draw_playing(Window *playing, char **musics, int index, int index_initialized, bool looping, int time, int duration) {
   mvwprintw(playing->window, 1, (playing->width / 2 - 13), "Playing Now - looping: ");
   mvwhline(playing->window, 1, (playing->width / 2 + 10), ' ', 3);
   if (looping) {
@@ -171,9 +185,10 @@ static void draw_playing(Window *playing, char **musics, int index, int index_in
   }
   if (index_initialized) {
     clear_line(playing->window, 2);
-    mvwprintw(playing->window, 2, (playing->width / 2 - 6), "%02d:%02d/%02d:%02d", time / 60, time % 60, length / 60, length % 60);
+    mvwprintw(playing->window, 2, (playing->width / 2 - strlen(musics[index - 1]) / 2), "%s", musics[index - 1]);
     clear_line(playing->window, 3);
-    mvwprintw(playing->window, 3, (playing->width / 2 - strlen(musics[index - 1]) / 2), "%s", musics[index - 1]);
+    draw_progress_bar(playing->window, 3, 25, time, duration);
+    mvwprintw(playing->window, 3, (playing->width / 2 + 6), "%02d:%02d/%02d:%02d", time / 60, time % 60, duration / 60, duration % 60);
   }
 }
 
@@ -182,12 +197,12 @@ static void draw_commands(Window *commands) {
   mvwprintw(commands->window, 2, 2, "[b] Previous [n] Next [l] Loop [q] Quit");
 }
 
-void draw_interface(Interface *interface, int selected_music, int scroll_offset, char **musics, size_t length, int index, int index_initialized, bool looping, int time, int sound_length) {
+void draw_interface(Interface *interface, int selected_music, int scroll_offset, char **musics, size_t length, int index, int index_initialized, bool looping, int time, int duration) {
   draw_border(interface->library);
   draw_border(interface->playing);
   draw_border(interface->commands);
   draw_library(interface->library, selected_music, scroll_offset, musics, length);
-  draw_playing(interface->playing, musics, index, index_initialized, looping, time, sound_length);
+  draw_playing(interface->playing, musics, index, index_initialized, looping, time, duration);
   draw_commands(interface->commands);
   refresh_interface(interface);
 }
