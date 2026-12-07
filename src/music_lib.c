@@ -36,9 +36,3 @@ void read_musics(char ***musics, DIR *dir, size_t *capacity, size_t *count) {
     }
   }
 }
-
-void list_musics(char **musics, size_t count) {
-  for (size_t i = 0; i < count; i++) {
-    printf("%zu - %s\n", i + 1, musics[i]);
-  }
-}
