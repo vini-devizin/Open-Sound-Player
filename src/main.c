@@ -2,11 +2,20 @@
 #include <stdlib.h>
 #include <dirent.h>
 #include <string.h>
-#include <unistd.h>
-#include <poll.h>
 #include "player.h"
 #include "music_lib.h"
 #include "interface.h"
+
+void quit(Interface *interface, Player *player, DIR *dir, char **musics, size_t length) {
+  free_player(player);
+  closedir(dir);
+  for (size_t i = 0; i < length; i++) {
+    free(musics[i]);
+  }
+  free(musics);
+  free_interface(interface);
+  uninit_screen();
+}
 
 int main() {
   init_screen();
@@ -30,6 +39,15 @@ int main() {
 
   while (1) {
     int key = interface_input();
+
+    if (count == 0) {
+      if (key == INPUT_Q) {
+        quit(interface, player, dir, musics, count);
+        return 0;
+      }
+      draw_interface(interface, selected_music, scroll_offset, musics, count, index, index_initialized, is_looping(player), get_sound_current_time(player), get_sound_length(player));
+      continue;
+    }
 
     switch (key) {
       case INPUT_ENTER:
@@ -57,14 +75,7 @@ int main() {
         set_loop(player);
         break;
       case INPUT_Q:
-        free_player(player);
-        closedir(dir);
-        for (size_t i = 0; i < count; i++) {
-          free(musics[i]);
-        }
-        free(musics);
-        free_interface(interface);
-        uninit_screen();
+        quit(interface, player, dir, musics, count);
         return 0;
       case NO_INPUT:
         if (sound_end(player)) {

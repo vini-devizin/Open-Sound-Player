@@ -164,6 +164,10 @@ static void draw_progress_bar(WINDOW *window, int line, int bar_width, int time,
 static void draw_library(Window *library, int selected_music, int scroll_offset, char **musics, size_t length) {
   mvwprintw(library->window, 1, (library->width / 2 - 4), "Library");
   mvwhline(library->window, 2, 1, '-', 48);
+  if (length == 0) {  
+    mvwprintw(library->window, 3, (library->width / 2 - strlen("No musics found in Musics folder") / 2), "No musics found in Musics folder");
+    return;
+  }
   for (int i = scroll_offset; i < scroll_offset + VISIBLE_ROWS && i - 1 < (int)length; i++) {
     if (i == selected_music) {
       clear_line(library->window, i - scroll_offset + 3);
